@@ -138,8 +138,8 @@ function guides(){const px=p=>(p+1)*700;
   const pts=id[0]=='x'?[[0,0],[s.sx,0],[s.sx,s.sz]]:[[0,0],[0,s.sz],[s.sx,s.sz]],c=[0,1].map(i=>(pts[0][i]+pts[1][i]+pts[2][i])/3);
   cx.save();cx.beginPath();pts.forEach((p,i)=>{const q=[0,1].map(n=>px(c[n]+(p[n]-c[n])*.86));cx[i?'lineTo':'moveTo'](...q)});cx.closePath();
   if(id==active){cx.fillStyle='rgba(0,0,0,.09)';cx.fill()}
-  cx.setLineDash(id==active?[]:[14,12]);cx.lineWidth=id==active?6:3;cx.strokeStyle=id==active?'#222':'#8a979d';cx.stroke();
-  if(!wishes[id]){cx.fillStyle='#6d7b82';cx.textAlign='center';cx.textBaseline='middle';cx.font='64px Gowoon,sans-serif';cx.fillText('+ '+dirName(s.sx,s.sz),px(s.at[0]),px(s.at[1]))}
+  cx.setLineDash(id==active?[]:[14,12]);cx.lineWidth=id==active?6:3;cx.strokeStyle=id==active?'#222':'#959595';cx.stroke();
+  if(!wishes[id]){cx.fillStyle='#777777';cx.textAlign='center';cx.textBaseline='middle';cx.font='64px Gowoon,sans-serif';cx.fillText('+ '+dirName(s.sx,s.sz),px(s.at[0]),px(s.at[1]))}
   cx.restore()}}
 const mode=on=>{writing=on;active=null;paint();draw()};
 function paint(){
@@ -147,7 +147,7 @@ function paint(){
  cx.strokeStyle='#dedede';cx.lineWidth=2;cx.beginPath();for(const[a,b,c,d]of[[0,0,1,1],[1,0,0,1],[.5,0,.5,1],[0,.5,1,.5]]){cx.moveTo(a*1400,b*1400);cx.lineTo(c*1400,d*1400)}cx.stroke();
  for(const[id,s]of Object.entries(spots)){const w=wishes[id];if(!w)continue;const px=p=>(p+1)*700;
   cx.save();cx.translate(px(s.at[0]),px(s.at[1]));cx.rotate(s.sx*s.sz*Math.PI/4);
-  cx.textAlign='center';cx.textBaseline='middle';cx.font='76px Gowoon,sans-serif';cx.lineJoin='round';cx.lineWidth=12;cx.strokeStyle='rgba(255,255,255,.85)';cx.fillStyle='#263c46';
+  cx.textAlign='center';cx.textBaseline='middle';cx.font='76px Gowoon,sans-serif';cx.lineJoin='round';cx.lineWidth=12;cx.strokeStyle='rgba(255,255,255,.85)';cx.fillStyle='#2b2b2b';
   const c=[...w],lines=[];if(c.length<=7)lines.push(w);else{let k=Math.ceil(c.length/2);const sp=w.indexOf(' ',k-3);if(sp>0&&sp<=7)k=sp;lines.push(c.slice(0,k).join('').trim(),c.slice(k).join('').trim())}
   lines.forEach((t,i)=>{const y=(i-(lines.length-1)/2)*82;cx.strokeText(t,0,y,430);cx.fillText(t,0,y,430)});cx.restore()}
  if(writing)guides();
