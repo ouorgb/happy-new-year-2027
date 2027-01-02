@@ -128,7 +128,7 @@ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100);
 S.add(new THREE.AmbientLight(0xffffff,.74));
 [[2,5,3,.28],[-4,2,-1,.1],[-3,-4,-2,.2]].forEach(l=>{const d=new THREE.DirectionalLight(0xffffff,l[3]);d.position.set(l[0],l[1],l[2]);S.add(d)});
 
-let wishes={};try{wishes=JSON.parse(localStorage.getItem('wish2027'))||{}}catch(e){}
+let wishes={};try{localStorage.removeItem('wish2027')}catch(e){}
 const cv=document.createElement('canvas');cv.width=cv.height=1400;const cx=cv.getContext('2d');
 const tIn=new THREE.CanvasTexture(cv);tIn.flipY=false;tIn.anisotropy=8;
 const imIn=new Image(),spots={};
@@ -305,7 +305,7 @@ $('aside').addEventListener('click',e=>{if(e.target.closest('#dirs button,[data-
 function save_(){const a=document.createElement('a');a.href=URL.createObjectURL(file.blob);a.download=file.name;a.click()}
 
 const dlg=$('#ask'),input=$('#ask input'),ray=new THREE.Raycaster();let picked;
-const save=()=>{wishes[picked]=input.value.trim();try{localStorage.setItem('wish2027',JSON.stringify(wishes))}catch(e){}paint();draw();dlg.close()};
+const save=()=>{wishes[picked]=input.value.trim();paint();draw();dlg.close()};
 dlg.onclose=()=>{active=null;paint();draw()};
 $('#ok').addEventListener('click',stale);input.addEventListener('keydown',stale);
 let armed;$('#clear').onclick=e=>{const b=e.target;
